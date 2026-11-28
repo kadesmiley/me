@@ -11,7 +11,10 @@
 #  Time:         how long it takes (optional)
 #  Ingredients:  then one ingredient per line underneath
 #  Steps:        then one step per line underneath (they get numbered
-#                automatically — no need to type 1. 2. 3.)
+#                automatically — no need to type 1. 2. 3. or Step 1:)
+#                TWO WAYS TO MAKE IT? Put a line ending in a colon,
+#                like "Udon noodles:", above each set of steps. Each
+#                set gets its own label and starts again at 1.
 #  Notes:        anything else: where it's from, what you'd change.
 #                Optional. A blank line starts a new paragraph.
 #
@@ -32,13 +35,139 @@
 # ============================================================
 
 ---
-Title: Recipe Name
-Serves: 2
-Time: 30 minutes
+Title: Carne Asada Pasta Salad (Not my recipe)
+Serves: 
+Time:
 Ingredients:
-Something
-Something else
+Chili Lime Vinagrette:
+1/3 cup olive oil
+1/3 cup lime juice
+2 tsp agave syrup
+4 cloves of minced garlic
+1/2 tsp chili powder
+1/2 tsp cumin
+1/2 tsp smoked paprika
+1/2 tsp salt
+pinch of cayanne
+
 Steps:
-Do this first.
-Then this.
-Notes: Where it came from, what I'd change. (Placeholder — replace or delete this one.)
+Notes:
+---
+Title: Cabbage, Potato, and Sausage One pot.
+Serves: 1-4
+Time: 1 hour
+Ingredients:
+Sausage to preference (I do vegan sausage ofc).
+Potatoes to preference (2-3 usually).
+Cabbage (small for 1-2 people, large for 3-4).
+Enough bouillon or broth to almost cover the vegetables (1 Tbsp per cup of water).
+salt
+Steps:
+Peel and dice Potatoes
+Cut cabbage to a reasonable size that could fit in a normal persons mouth.
+Put all of it in the pot together, and add liquid till 3/4 of the vegetables are covered, or almost covering. 
+Boil for 30-40 mins and check for tenderness. 
+Cut sausage as you normally would, and add in the last 10 minutes. 
+Serve
+Notes: Very vibes based, but very cheap. This can also be done with just water too if needed. I just dont see why you would doo that when 1 Tbsp of bouillon per cup of water makes it twice as good. The potatoes are your biggest worry, both being not cooked, or too cooked and disintegrating.
+---
+Title: Teriyaki Sauce
+Serves: ¯\_ (ツ)_/¯
+Time: 45 mins
+Ingredients:
+1/2 cup soy sauce
+1/2 cup Sake (use mirin instead for sweeter sauce)
+1/2 cup sugar
+1 pinch of ginger (or more. I do like 2-3)
+2 Tbsp honey. 
+1 Tbsp salt. (hard to go wrong with a little extra)
+1 clove minced garlic (also hard to go wrong with more)
+Steps: 
+Put all ingredients in the pot, and bring to a simmer to thicken the sauce for 15-30 mins.
+Remove from heat to cool
+Store in airtight vessel
+Notes:
+---
+Title: Vegetarian Chili
+Serves: 4-6 (4 very large portions)
+Time: 1hr
+Ingredients:
+1 Tbsp olive oil
+1 medium yellow onion, chopped
+1 red bell pepper, chopped
+3 cloves of garlic, minced
+2 carrots, peeled and chopped
+1 jalepeno, chopped
+1 Tbsp tomato paste (can do 2 if you like tomato)
+1 15.5oz can of pinto beans, drained and rinsed
+1 15.5oz can of black beans, drained and rinsed
+1 15.5oz can of kidney beans, drained and rinsed
+2 14oz cans of fire roasted tomatoes
+3 cups of vegetable broth (3 Tbsp of vegetable bouillon, and 3 cups water)
+2 Tbsp chili powder 
+1 Tbsp ground cumin
+2 tsp dried oregano (i just use italian seasoning)
+salt to taste
+Optional and to preference: chili flakes, crystals hot sauce, shredded cheese, sour cream.
+Steps:
+Step 1: Chop all vegetables beforehand, and prep all spices. Mise en place
+Step 2: In a large pot over medium heat, heat olive oil. 
+Step 3: Add bell pepper, onion, and carrots. Saute until soft (about 5 mins)
+Step 4: Add garlic and jalepeno. Cook until fragrant (about 1-2 mins)
+Step 5: Add tomatoe paste and stir to coat all vegetable. Cook for 30s-1min
+Step 6: Add fire roasted tomatoes, beans, broth, seasonings(salt included), and hot sauce or chili flakes if opted in.
+Step 7: Stir until thouroughly mixed, then bring to a boil and reduce to a simmer. Let simmer for 30 mins.
+Step 8: Serve with shredded cheese, or sour cream (fuck cilantro)
+Notes: I like to keep a small bowl of shredded cheese on the side to add to each scoop of chili, so it is cold and not melted. 
+-------------------
+Title: SOUP
+Serves: 1
+Time: 5-10 minutes
+Ingredients:
+1 mason jar
+1 tsp chili oil
+2 Tbsp mirin
+2 tsp bouillon (vegetable for me, can do chicken)
+4 Tbsp soy sauce 
+1/2 block of tofu (extra firm for me)
+1 tsp ginger paste
+2 tsp of lime juice
+Udon noodles, or minute rice noodle, (noodle up to choice, and method of prep varies based on noodle)
+
+Steps:
+Udon noodles:
+Step 1: Boil water and start cooking udon noodles, and boil another 64oz of water on the side (size of large mason jar).
+Step 2: Put mirin, soy sauce, chili oil, ginger paste, buillon, and tofu in the jar.
+Step 3: Put the small bit of boiling water in the jar until tofu is covered. Seal and shake. Let marinate while noodles finish.
+Step 4: Once noodles are almost cooked, drain water and put noodles in the jar. Fill most of the rest up with the rest of the other boiling water. Shake to mix.
+Step 5: Wait a couple of minutes to marinate more, and add lime juice. Shake once more. 
+Step 6: eat
+Minute Rice Noodles:
+Step 1: Start boiling enough water to fill a large mason jar (64oz, 0.5 gallon).
+Step 2: Put mirin, soy sauce, chili oil, ginger paste, buillon, minute rice noodles, and tofu in the jar.
+Step 3: Fill jar just to top with boiling water, close and shake. 
+Step 4: Wait a couple of minuted for the noodles to cook. Usually 5ish minutes.
+Step 5: Add lime juice, shake once more.
+Step 6: eat
+Notes: Disclaimer: I eyeball everything. These are just approximations of what I tend to put in. Also, I perfer udon noodles to rice noodles. Steps are a bit more complicated but made easy with an electric kettle to boil the side water. 
+---
+Title: Beer Bread
+Serves: 1-8 
+Time: 1 hour
+Ingredients: 
+3 cups flour
+1/4 cup brown sugar
+4 1/2 teaspoons baking powder
+1 1/2 teaspoons salt
+2-3 Tbsp butter (vibes based)
+3 12oz beers (one for baking, one for drinking)
+Steps:
+Preheat oven to 350F(175C)
+Optional: Open a beer and start drinking it 
+Mix flour, baking powder, salt, and sugar in a mixing bowl till thouroughly mixed.
+Butter the inside of the bread pan. Oil can work too, but butter is 10x better for taste.
+Put some butter in bowl and microwave till liquid.
+Pour 1 beer into mixing bowl, and mix thouroughly until there are no dry bits left.
+Pour liquid butter on top, and put into oven.
+Let bake for 50 minutes. It is ready when it is a golden brown or a bit darker.
+Notes: I think alaskan amber is the #1 beer for beer bread, followed closely by guiness. I like malty beer bread. The bitterness disapears. IPAs also work, like mirror pond. Light beers like michelobe ultra or coors light work and taste good, but arent as awesome as darker beers. 

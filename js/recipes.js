@@ -9,7 +9,9 @@
 // lines starting with # are ignored. Each recipe has:
 //   Title: / Serves: / Time:   one line each
 //   Ingredients:               then one ingredient per line
-//   Steps:                     then one step per line (numbered for you)
+//   Steps:                     then one step per line (numbered for you).
+//                              A line ending in ":" (e.g. "Udon noodles:")
+//                              starts a second way, numbered from 1 again.
 //   Notes:                     then any text (blank line = new paragraph)
 // If js/search.js is loaded first, a search box + Sort dropdown is added.
 // The newest recipe is the one at the BOTTOM of the file; it shows first.
@@ -27,7 +29,9 @@
 				.split(/\r?\n/)
 				.filter(function (line) { return line.trim().charAt(0) !== "#"; })
 				.join("\n")
-				.split(/^\s*-{3,}\s*$/m)        // one chunk per recipe
+				// one chunk per recipe: split on --- lines, and also before any
+				// "Title:" line, so a forgotten --- can't merge two recipes
+				.split(/^\s*-{3,}\s*$|^(?=\s*title\s*:)/im)
 				.map(readRecipe)
 				.filter(function (r) { return r.title; });
 
@@ -55,9 +59,12 @@
 			var m = line.match(/^\s*(title|serves|time|ingredients|steps|notes)\s*:\s*(.*)$/i);
 			if (m) {
 				var key = m[1].toLowerCase(), value = m[2].trim();
-				if (key === "ingredients" || key === "steps" || key === "notes") {
+				if (key === "ingredients" || key === "notes") {
 					section = key;
 					if (value) r[key].push(value);   // something written on the same line counts too
+				} else if (key === "steps") {
+					section = key;
+					if (value) r.steps.push({ heading: "", items: [value] });
 				} else {
 					r[key] = value;
 					section = null;
@@ -66,9 +73,22 @@
 			}
 			if (!section) return;
 			if (section === "notes") { r.notes.push(line); return; }
-			// list items: skip blanks, and drop any "-", "*", or "1." someone typed anyway
-			var item = line.trim().replace(/^([-*•]|\d+[.)])\s*/, "");
-			if (item) r[section].push(item);
+			// list items: skip blanks, and drop any "-", "*", "1.", or "Step 1:" typed anyway
+			// (the page numbers the steps itself)
+			var item = line.trim()
+				.replace(/^([-*•]|\d+[.)])\s*/, "")
+				.replace(/^step\s*\d+\s*[:.)-]?\s*/i, "");
+			if (!item) return;
+			if (section === "ingredients") { r.ingredients.push(item); return; }
+
+			// steps: a line ending in ":" (like "Udon noodles:") starts a new
+			// way of making it, with its own numbering starting back at 1
+			if (/:$/.test(item)) {
+				r.steps.push({ heading: item.slice(0, -1).trim(), items: [] });
+				return;
+			}
+			if (!r.steps.length) r.steps.push({ heading: "", items: [] });
+			r.steps[r.steps.length - 1].items.push(item);
 		});
 
 		r.notes = r.notes.join("\n").trim().split(/\n\s*\n/)
@@ -105,8 +125,12 @@
 		}
 		if (r.steps.length) {
 			add(box, "h4", "Steps");
-			var ol = add(box, "ol");
-			r.steps.forEach(function (s) { add(ol, "li", s); });
+			// one numbered list per way of making it (most recipes have just one)
+			r.steps.forEach(function (group) {
+				if (group.heading) add(box, "h5", group.heading, "step-way");
+				var ol = add(box, "ol");
+				group.items.forEach(function (s) { add(ol, "li", s); });
+			});
 		}
 		r.notes.forEach(function (p) { add(box, "p", p); });
 		return box;

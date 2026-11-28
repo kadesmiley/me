@@ -247,6 +247,15 @@ main {
 	margin: 0 0 0.6em 0;
 }
 
+/* recipes with two ways of making them: the "Udon noodles" / "Minute Rice
+   Noodles" labels above each numbered list of steps (js/recipes.js) */
+.step-way {
+	font-size: 1em;
+	font-style: italic;
+	color: var(--accent-text);
+	margin: 0.8em 0 0.2em 0;
+}
+
 .stars { color: var(--star); }
 /* one star: an empty ☆, with a filled ★ on top cut to a width
    (js/reviews.js sets that width, so 4.5 stars = half a fifth star) */
