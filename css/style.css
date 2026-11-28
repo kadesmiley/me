@@ -570,6 +570,7 @@ main {
 	transform: translate(-50%, -130%);   /* centered just above the top of the outline */
 	pointer-events: none;     /* never gets in the way of the mouse */
 	visibility: hidden;
+	text-decoration: none;    /* it's a link (js/nametags.js), but shouldn't look like one */
 }
 
 /* pointing at (or tabbing to) a thing shows its tag — the tag sits right
@@ -577,9 +578,21 @@ main {
 .hotspot:hover + .nametag,
 .hotspot:focus-visible + .nametag { visibility: visible; }
 
-/* phones can't hover, so show every tag all the time there */
+/* phones can't hover, so show every tag all the time there — and let you
+   tap it to go to that page (easier than hitting a small outline) */
 @media (hover: none) {
-	.nametag { visibility: visible; }
+	.nametag {
+		visibility: visible;
+		pointer-events: auto;
+	}
+
+	/* an invisible border around the tag that also counts as the tag,
+	   so it's easy to hit with a finger */
+	.nametag::before {
+		content: "";
+		position: absolute;
+		inset: -12px;
+	}
 }
 
 /* ?edit mode: hide the tags so they don't get in the way of tracing */
