@@ -61,6 +61,7 @@ js/search.js                            addSearch(list, sorts): search box + Sor
 js/nametags.js                          Floating Minecraft-style name tags from each hotspot's data-label
 fonts/Monocraft.ttf                     Free Minecraft-style font (SIL OFL; license in fonts/Monocraft-LICENSE.txt) for the name tags
 js/daylight.js                          On page load, sets img[data-daylight] to the shot for the visitor's time (home cabin; Find Me Elsewhere backdrop; living room). If that file is missing it falls back to the img's original src
+js/pan.js                               Phones held upright: swipe sideways around the home/living-room picture; starting spot from data-pan
 js/menu.js                              ☰ Menu / ✕ Close button for the see-through sidebar; starts open or closed per the button's aria-expanded
 ```
 
@@ -104,3 +105,8 @@ Each page's `<main>` has an HTML comment explaining how to add an entry (photo/e
 ## Mobile
 
 One breakpoint, `@media (max-width: 700px)` at the bottom of `style.css`: the sidebar stops being a sticky column and becomes a block across the top with the top-level links/groups wrapping in a row; an opened group takes a full row (`li:has(details[open])`) so its pages list underneath.
+
+- **Room-page sidebar starts closed on phones** — `menu.js` ignores `aria-expanded="true"` when `(max-width: 700px)` matches, so content comes first; ☰ Menu opens it.
+- **Swipe to look around (`.hero.pan`, `js/pan.js`)** — home + living room. In `@media (orientation: portrait)` the scene is full height (`177.78svh` × `100svh`, no transform) inside a sideways-scrolling hero (scrollbar hidden), so every hotspot is reachable instead of a center slice. `pan.js` sets the starting scroll from `data-pan` (% across the picture; home = 38, the door; default 50) and shows a `.pan-hint` "← swipe to look around →" (Monocraft, `--nametag-bg`) until the first swipe. Landscape/desktop unchanged.
+- Photo Album is 3 columns on phones.
+- **Testing at phone size:** headless Edge won't make a viewport narrower than ~492px (screenshots at 390 are just cropped). Load the page inside a 390×844 `<iframe>` and screenshot that instead.

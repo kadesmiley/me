@@ -75,7 +75,9 @@
 		  bench's armrest covers it. To trace a new outline, open this page
 		  with ?edit on the end of the address and click each corner.
 	-->
-	<div class="hero">
+	<!-- "pan" = on a phone held upright you swipe sideways to look around;
+	     data-pan="38" starts with the door (38% across) in the middle (js/pan.js) -->
+	<div class="hero pan" data-pan="38">
 		<div class="scene">
 			<img src="images/scenes/outside/12-00.webp" data-daylight="images/scenes/outside/" data-times="00-00 04-30 05-00 05-30 06-00 06-30 07-00 09-00 12-00 15-00 17-00 17-30 18-00 18-30 19-00 19-30 20-00 21-00" alt="The cabin from outside, at the same time of day as it is for you" />
 			<a class="hotspot highlight" href="living-room/" data-label="Welcome" aria-label="Welcome — go inside" style="--shape: polygon(37.71% 51.88%, 38.80% 51.94%, 38.80% 56.94%, 37.89% 56.90%, 37.89% 54.17%, 37.71% 54.17%);"></a>
@@ -86,6 +88,7 @@
 
 	<script src="js/theme.js"></script>
 	<script src="js/nametags.js"></script>
+	<script src="js/pan.js"></script>
 	<script src="js/scene.js"></script>
 </body>
 </html>

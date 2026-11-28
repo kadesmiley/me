@@ -687,6 +687,48 @@ main {
 	transform: translateX(-50%);
 }
 
+/* <div class="hero pan"> (outside + living room): on a tall, narrow screen
+   (a phone held upright) only a thin slice of the wide picture would fit.
+   Instead the picture is shown full height and you swipe sideways to look
+   around. js/pan.js picks where it starts and shows the "swipe" hint. */
+@media (orientation: portrait) {
+	.hero.pan {
+		overflow-x: auto;
+		overflow-y: hidden;
+		scrollbar-width: none;            /* no scrollbar over the picture */
+		-webkit-overflow-scrolling: touch;
+	}
+	.hero.pan::-webkit-scrollbar { display: none; }
+
+	.hero.pan .scene,
+	.hero.pan.bottom .scene {
+		position: relative;
+		top: 0;
+		left: 0;
+		bottom: auto;
+		transform: none;
+		width: 177.78svh;                 /* full height, as wide as that makes it */
+		height: 100svh;
+	}
+}
+
+/* the "← swipe to look around →" note at the bottom (js/pan.js) */
+.pan-hint {
+	position: fixed;
+	left: 50%;
+	bottom: calc(1.5em + env(safe-area-inset-bottom, 0px));
+	transform: translateX(-50%);
+	z-index: 5;
+	margin: 0;
+	padding: 0.3em 0.9em;
+	white-space: nowrap;
+	background: var(--nametag-bg);
+	color: var(--overlay-text);
+	font-family: "Monocraft", monospace;
+	font-size: 0.9em;
+	pointer-events: none;
+}
+
 /* in ?edit mode, keep the copy-this line on screen */
 .hero .scene-output {
 	position: fixed;
@@ -935,5 +977,5 @@ main {
 
 	main { padding: 1.5em 1.1em; }
 
-	.gallery { gap: 2px; }
+	.gallery { gap: 2px; grid-template-columns: repeat(3, 1fr); }   /* 3 across on phones */
 }

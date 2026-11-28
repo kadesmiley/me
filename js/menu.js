@@ -2,7 +2,8 @@
 //
 // Whether the sidebar starts open comes from the button in the HTML:
 //   aria-expanded="false"  -> starts hidden (outside, inside, the book page)
-//   aria-expanded="true"   -> starts open   (the room pages)
+//   aria-expanded="true"   -> starts open   (the room pages), except on
+//                             phones, where it starts closed too
 // Clicking the button flips it; Esc closes it. Without JavaScript the
 // sidebar just stays open, so the links are never out of reach.
 (function () {
@@ -15,7 +16,10 @@
 		button.textContent = open ? "✕ Close" : "☰ Menu";
 	}
 
-	setOpen(button.getAttribute("aria-expanded") === "true");
+	// on phones the sidebar would fill the top of the screen and push the
+	// page down, so there it always starts closed (☰ Menu opens it)
+	var phone = window.matchMedia("(max-width: 700px)").matches;
+	setOpen(button.getAttribute("aria-expanded") === "true" && !phone);
 
 	button.addEventListener("click", function () {
 		setOpen(document.body.classList.contains("menu-closed"));

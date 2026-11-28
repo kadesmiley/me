@@ -88,7 +88,9 @@
 		  style font). It's placed automatically at the top-middle of the
 		  outline by js/nametags.js. aria-label is what screen readers say.
 	-->
-	<div class="hero bottom">  <!-- "bottom" = if the screen is too wide, crop the ceiling, not the floor -->
+	<!-- "bottom" = if the screen is too wide, crop the ceiling, not the floor.
+	     "pan" = on a phone held upright you swipe sideways to look around (js/pan.js). -->
+	<div class="hero bottom pan">
 		<div class="scene">
 			<img src="../images/scenes/living-room/08-00.webp" data-daylight="../images/scenes/living-room/" data-times="06-00 08-00 18-00 20-00" alt="Inside the cabin: a kitchen on the left, a coffee table in the middle, a desk and crafting table at the back, a stove on the left, and bookshelves on the right" />
 
@@ -116,6 +118,7 @@
 	<script src="../js/theme.js"></script>
 	<script src="../js/daylight.js"></script>  <!-- picks the sunrise/day/sunset/night picture -->
 	<script src="../js/nametags.js"></script>
+	<script src="../js/pan.js"></script>
 	<script src="../js/scene.js"></script>
 </body>
 </html>
