@@ -74,46 +74,18 @@
 		<a class="back-link" href="../../living-room/" onclick="if (document.referrer.indexOf(location.host) !== -1) { history.back(); return false; }">← Back</a>
 
 		<h1>Photo Album</h1>
-		<p class="muted">Photos I've taken and like. Click one to see it bigger.</p>
+		<p class="muted">Photos of me or by me.</p>
 
 		<!--
-			TO ADD A PHOTO:
-			1. Put the image in coffee-table/photo-album/photos/ (resize big camera files to
-			   ~1600px wide first so the page loads fast).
-			2. Copy one <figure> block below, paste it at the TOP of the
-			   gallery (newest first), and change:
-			     href / src = the photo's file name (both the same)
-			     alt        = a short description of the photo (for screen readers)
-			     figcaption = the caption shown when the photo is clicked
+			TO ADD A PHOTO: just put it in coffee-table/photo-album/photos/ —
+			it shows up here by itself. Name the file with the date (month-day-year)
+			and then the caption:
+			    10-12-2026. Male Rufous in hand on Shaw Island.jpg
+			The date can be left off ("Turkey Vulture.jpg"); undated photos go last.
+			Resize big camera files to ~1600px wide first so the page loads fast.
+			js/gallery.js builds the gallery and the Newest/Oldest button.
 		-->
-		<div class="gallery">
-
-			<figure>
-				<a href="photos/annas-hummingbird.jpg"><img src="photos/annas-hummingbird.jpg" alt="Male Anna's Hummingbird held in hand, magenta head shining" loading="lazy" /></a>
-				<figcaption>Anna's Hummingbird</figcaption>
-			</figure>
-
-			<figure>
-				<a href="photos/selasphorus-hummingbird.jpg"><img src="photos/selasphorus-hummingbird.jpg" alt="Orange-throated Selasphorus hummingbird held in hand" loading="lazy" /></a>
-				<figcaption>Selasphorus hummingbird</figcaption>
-			</figure>
-
-			<figure>
-				<a href="photos/me-with-annas.jpg"><img src="photos/me-with-annas.jpg" alt="Me holding an Anna's Hummingbird" loading="lazy" /></a>
-				<figcaption>Me with an Anna's</figcaption>
-			</figure>
-
-			<figure>
-				<a href="photos/turkey-vulture.jpg"><img src="photos/turkey-vulture.jpg" alt="Turkey Vulture soaring against a blue sky" loading="lazy" /></a>
-				<figcaption>Turkey Vulture</figcaption>
-			</figure>
-
-			<figure>
-				<a href="photos/mountain-lake.jpg"><img src="photos/mountain-lake.jpg" alt="Still mountain lake reflecting sunlit peaks at dawn" loading="lazy" /></a>
-				<figcaption>Mountain lake at sunrise</figcaption>
-			</figure>
-
-		</div>
+		<div class="gallery" data-folder="photos/"></div>
 	</main>
 
 	<script src="../../js/theme.js"></script>

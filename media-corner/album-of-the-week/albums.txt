@@ -37,3 +37,9 @@ Artist: Clairo
 Week of: Nov 16, 2026
 Art: Charm.jpg
 Notes: 
+---
+Album: RIDE ON TIME
+Artist: Tatsuro Tamashita
+Week: Nov 23, 2026
+Art: Ride.jpg
+Notes:

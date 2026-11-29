@@ -854,7 +854,8 @@ main {
 
 /* dark and see-through like the sidebar, so it stays in the background */
 .search-bar input,
-.search-bar select {
+.search-bar select,
+.search-bar button {          /* the photo album's Newest/Oldest button (js/gallery.js) */
 	font: inherit;
 	padding: 0.4em 0.6em;
 	background: var(--overlay-panel);
@@ -870,8 +871,11 @@ main {
 .search-bar option { background: var(--surface); color: var(--text); }
 
 /* a thin white line while you're typing in it (so keyboard users can find it) */
+.search-bar button { cursor: pointer; }
+
 .search-bar input:focus,
-.search-bar select:focus { outline: 1px solid var(--overlay-text); outline-offset: 0; }
+.search-bar select:focus,
+.search-bar button:focus-visible { outline: 1px solid var(--overlay-text); outline-offset: 0; }
 
 .search-bar .search-count { font-size: 0.85em; }
 

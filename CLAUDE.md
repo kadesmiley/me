@@ -32,8 +32,8 @@ index.html                              Home: ONLY the full-screen cabin picture
 living-room/index.html                  Full-screen living room picture; each piece of furniture is a clickable spot → a room page. Not in the sidebar.
 images/scenes/living-room/              4 inside shots by time of day, picked by daylight.js: 06-00 sunrise, 08-00 day, 18-00 sunset, 20-00 night (same camera spot, or hotspots misalign)
 images/scenes/outside/                  18 F2 screenshots (lossless WebP, 1920×1080), named by the real time they stand for: HH-MM.webp
-coffee-table/photo-album/index.html     Photo Album (was gallery/): square grid, click a photo for a popup with caption
-coffee-table/photo-album/photos/        Photos (~1600px long edge, JPEG)
+coffee-table/photo-album/index.html     Photo Album (was gallery/): square grid built from the photos/ folder, Newest/Oldest button, click a photo for a popup
+coffee-table/photo-album/photos/        Photos (~1600px long edge). File name = "MM-DD-YYYY. Caption.jpg" (date optional)
 coffee-table/life-logbook/index.html    Life Logbook: dated events as a dot timeline, built by js/timeline.js from logbook.txt (YYYY-MM-DD | event)
 media-corner/reviews/index.html         Reviews landing page — NOT in the sidebar, only reached by clicking the book on the reading table. Full-screen: living room darkened behind the real book-and-quill picture, links "Books" + "Movies & TV"
 images/book-and-quill.png               Kade's book-and-quill screenshot (from Desktop/bk.JPG) with the background made transparent
@@ -52,7 +52,7 @@ elsewhere/index.html                    "Find Me Elsewhere" — links to other p
 css/style.css                           The only stylesheet
 js/theme.js                             Light/dark toggle
 js/timeline.js                          Builds a dot timeline from a text file (ul.timeline[data-file]) — the Life Logbook
-js/gallery.js                           The photo album's click-to-enlarge popup
+js/gallery.js                           Builds the photo album from photos/files.txt (written by the deploy workflow) or, locally, the folder listing; sort button; popup
 js/scene.js                             ?edit helper: click corners on a cabin picture to get a ready-to-paste --shape outline
 js/reviews.js                           Reads a page's reviews.txt and builds the review boxes
 js/albums.js                            Builds the Album of the Week page from albums.txt
