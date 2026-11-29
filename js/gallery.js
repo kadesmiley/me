@@ -17,6 +17,11 @@
 //   - Previewing on your computer (Live Server), there's no files.txt, so
 //     it reads the folder itself instead.
 //
+// The grid squares use small copies (photos/thumbs/, also made by the
+// deploy — see .github/make-thumbs.py) so the page loads fast. Clicking a
+// photo opens the full-size original. On your computer there are no small
+// copies, so the grid just uses the originals.
+//
 // A "Sort:" button above the gallery flips between newest and oldest
 // first. Photos with no date go at the end either way.
 // Clicking a photo opens it larger with its date and caption; click
@@ -26,10 +31,12 @@
 
 	document.querySelectorAll(".gallery[data-folder]").forEach(function (gallery) {
 		var folder = gallery.getAttribute("data-folder");
+		var thumbs = false; // are there small copies? (only on the real site)
 
 		fetch(folder + "files.txt", { cache: "no-store" })
 			.then(function (response) {
 				if (!response.ok) throw new Error(response.status);
+				thumbs = true; // files.txt and thumbs/ are made by the same deploy
 				return response.text().then(function (text) { return text.split(/\r?\n/); });
 			})
 			.catch(readFolder)
@@ -42,7 +49,7 @@
 					gallery.outerHTML = '<p class="muted">No photos yet.</p>';
 					return;
 				}
-				build(gallery, folder, photos);
+				build(gallery, folder, photos, thumbs);
 			})
 			.catch(function () {
 				gallery.outerHTML = '<p class="muted">Couldn\'t load the photos. (Opening the file directly? Use Live Server.)</p>';
@@ -88,7 +95,7 @@
 
 	function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-	function build(gallery, folder, photos) {
+	function build(gallery, folder, photos, thumbs) {
 		// one popup, reused for every photo
 		var popup = document.createElement("dialog");
 		popup.className = "lightbox";
@@ -105,7 +112,8 @@
 			var link = document.createElement("a");
 			link.href = src;
 			var img = document.createElement("img");
-			img.src = src;
+			img.src = thumbs ? folder + "thumbs/" + encodeURIComponent(photo.file) : src;
+			img.onerror = function () { img.onerror = null; img.src = src; }; // no small copy? use the original
 			img.alt = photo.caption;
 			img.loading = "lazy";
 			link.appendChild(img);

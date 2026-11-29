@@ -35,6 +35,11 @@ jobs:
       # photos are in the folder, since a website can't look inside a folder.
       - name: List the photo album photos
         run: ls -1 coffee-table/photo-album/photos > coffee-table/photo-album/photos/files.txt
+      # Small copies of those photos for the album grid (see .github/make-thumbs.py).
+      - name: Make small copies of the photo album photos
+        run: |
+          pip install --quiet pillow
+          python .github/make-thumbs.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
