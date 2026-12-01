@@ -12,4 +12,10 @@
 #  Lines starting with # are notes like this one — the site ignores them.
 # ============================================================
 
+Foundation and Empire | Isaac Asimov
+Second Foundation | Isaac Asimov
 The Arrogant Ape: And A New Way To See Humanity | Christine Webb
+Shaman | Kim Stanley Robinson
+A Long Way to a Small Angry Planet | Becky Chambers
+The Left Hand of Darkness | Ursula K. Guin
+Seabound | Hannah R. M. Kerr
