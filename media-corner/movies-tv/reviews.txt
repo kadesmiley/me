@@ -31,12 +31,4 @@ Title: Movie Title
 Type: Movie
 Date watched: November 2026
 Stars: 4
-Review: Your thoughts. (Placeholder — replace or delete this one.)
-
----
-Title: Show Title
-Type: Show
-Season: 1
-Date watched: November 2026
-Stars: 3
-Review: Your thoughts. (Placeholder — replace or delete this one.)
+Review: Placeholder

@@ -17,6 +17,7 @@
 	--accent-2: #7e52a0;      /* Deep Lilac */
 	--accent-3: #d295bf;      /* Lilac */
 	--accent-4: #e6bccd;      /* Pastel Petal */
+	--lavender: #9d9dcc;      /* Lavender — the stripe across the top of every card */
 
 	/* dark theme (the default) */
 	--bg: #00161d;            /* page background — a darker Jet Black (palette's is #012a36) */
@@ -220,20 +221,24 @@ main {
 }
 
 /* ---------- BOX ----------
-   The main building block: a square-cornered panel with a colored
-   left edge. Used for the status box, reviews, essays, and projects.
-   Add a color class to change its edge: <div class="box c2"> */
+   The main building block: a square-cornered panel with a lavender
+   stripe across the TOP. Used for reviews, recipes, essays, projects,
+   lists, albums, poems — every card on the site. */
 .box {
 	background: var(--surface);
 	border: 1px solid var(--border);
-	border-left: 6px solid var(--box-color, var(--accent-2));
+	border-top: 4px solid var(--box-color, var(--lavender));
 	padding: 1em 1.3em;
 	margin: 0 0 1.2em 0;
 }
 
-.box.c2 { --box-color: var(--accent-2); }
-.box.c3 { --box-color: var(--accent-3); }
-.box.c4 { --box-color: var(--accent-4); }
+/* The pages still say class="box c2" / "c3" / "c4" — those used to give
+   each page its own stripe color. They're switched off so every card is
+   lavender. To give a page its own color again, delete the comment
+   marks around one of these lines and change the color in it. */
+/* .box.c2 { --box-color: var(--accent-2); } */
+/* .box.c3 { --box-color: var(--accent-3); } */
+/* .box.c4 { --box-color: var(--accent-4); } */
 
 .box > :first-child { margin-top: 0; }   /* same space at the top of a box... */
 .box > :last-child { margin-bottom: 0; }  /* ...as at the bottom */
@@ -955,13 +960,77 @@ main {
 .album-card {
 	background: var(--surface);
 	border: 1px solid var(--border);
-	border-top: 4px solid var(--accent-3);
+	border-top: 4px solid var(--lavender);  /* same stripe as .box */
 	padding: 0.6em;
 }
 
 .album-card .album-label { margin: 0.5em 0 0 0; font-size: 0.75em; }
 .album-card h3 { margin: 0.1em 0 0.15em 0; font-size: 1em; }
 .album-card .meta { margin: 0; }
+
+/* ---------- POEM OF THE WEEK ----------
+   media-corner/poem-of-the-week/ — js/poems.js builds all of this
+   from poems.txt. This week's poem is one big box with the whole poem;
+   older ones are boxes you click to open (a <details>). */
+.poem-featured h2 { margin: 0.1em 0 0.2em 0; font-size: 1.8em; }
+
+.poem-label {
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.poem-poet {
+	font-size: 1.15em;
+	color: var(--text-muted);
+	margin: 0 0 1em 0;
+}
+
+/* the poem itself: a book-like font, and every line break / indent
+   kept exactly as typed in poems.txt. Each stanza is one <p>. */
+.poem-text {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.1em;
+	line-height: 1.6;
+}
+.poem-text p {
+	white-space: pre-wrap;
+	margin: 0 0 1.2em 0;
+}
+.poem-text p:last-child { margin-bottom: 0; }
+
+/* notes under the poem, set off by a thin line */
+.poem-notes {
+	margin-top: 1.5em;
+	padding-top: 1em;
+	border-top: 1px solid var(--border);
+}
+.poem-notes p:last-child { margin-bottom: 0; }
+
+/* "Past Poems" sits right on the background picture, like the h1 */
+.poem-history-title {
+	color: var(--overlay-text);
+	text-shadow: 0 0 4px var(--overlay-shadow), 0 1px 2px var(--overlay-shadow);
+	margin: 1.5em 0 0.6em 0;
+}
+
+/* an older poem, closed: "WEEK 2 · DATE / Title / Poet" — click to open */
+.poem-past summary {
+	cursor: pointer;
+	list-style: none;                    /* hide the default triangle... */
+}
+.poem-past summary::-webkit-details-marker { display: none; } /* ...in Safari too */
+.poem-past summary > span { display: block; }
+.poem-past .poem-label { font-size: 0.8em; }
+.poem-past-title {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: var(--accent-text);
+	margin: 0.15em 0;
+}
+.poem-past-title::after { content: "  ▸"; color: var(--text-muted); }
+.poem-past[open] .poem-past-title::after { content: "  ▾"; }
+.poem-past .poem-poet { font-size: 1em; margin: 0; }
+.poem-past[open] summary { margin-bottom: 1em; }
 
 /* ---------- PHONES ----------
    Below 700px wide the sidebar becomes a bar across the top. */

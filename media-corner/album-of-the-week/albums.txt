@@ -43,3 +43,9 @@ Artist: Tatsuro Tamashita
 Week: Nov 23, 2026
 Art: Ride.jpg
 Notes:
+---
+Album: 万能青年旅店 (Omnipotent Youth Society)
+Artist: 万能青年旅店 (Omnipotent Youth Society)
+Week: Nov 30, 2026
+Art: oys.jpg
+Notes:

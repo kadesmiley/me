@@ -44,7 +44,8 @@ js/reviews.js from media-corner/books/reviews.txt
 media-corner/movies-tv/index.html       Movie & TV reviews — built by js/reviews.js from media-corner/movies-tv/reviews.txt
 media-corner/to-read/index.html         To-Read Pile: built by js/lists.js from list.txt (Title | Author per line)
 media-corner/to-watch/index.html        To-Watch List: built by js/lists.js from list.txt (Title | Movie/Show per line)
-media-corner/album-of-the-week/        Album of the Week (was "Jukebox"): built by js/albums.js from albums.txt (Album/Artist/Week of/Art/Notes:, ---separated, newest at the bottom). "Week N" counter is automatic = position in the file (1st entry = Week 1). Bottom entry = big featured box (cover + words); the rest = "Past Albums" grid of small covers, newest first. Covers go in art/ (Art: is just the file name; blank → ♪ square). Backdrop: images/pages/album-of-the-week/.
+media-corner/album-of-the-week/        Album of the Week (was "Jukebox"): built by js/albums.js from albums.txt (Album/Artist/Week (or "Week of")/Art/Notes:, ---separated, newest at the bottom). "Week N" counter is automatic = position in the file (1st entry = Week 1). Bottom entry = big featured box (cover + words); the rest = "Past Albums" grid of small covers, newest first. Covers go in art/ (Art: is just the file name; blank → ♪ square). Backdrop: images/pages/album-of-the-week/.
+media-corner/poem-of-the-week/          Poem of the Week: built by js/poems.js from poems.txt (Title/Poet/Week, then Poem: + the poem's lines kept exactly — line breaks, indents, blank line = stanza — then optional Notes:). Auto "Week N" like albums. Bottom entry = full poem in a big box; older ones = "Past Poems" <details> boxes, click to open. DELIBERATELY NOT LINKED anywhere yet (not in any sidebar, no living-room hotspot) — Kade's choice. Backdrop borrows images/pages/reviews/ until it gets its own shots.
 kitchen/recipes/index.html              Recipes — boxes built by js/recipes.js from kitchen/recipes/recipes.txt
 crafts-table/notebook/index.html        Notebook (was essays/): essays/notes, each links to a PDF saved in that folder
 crafts-table/projects/index.html        Projects (crochet, Arduino, anything), one box each
@@ -56,6 +57,7 @@ js/gallery.js                           Builds the photo album from photos/files
 js/scene.js                             ?edit helper: click corners on a cabin picture to get a ready-to-paste --shape outline
 js/reviews.js                           Reads a page's reviews.txt and builds the review boxes
 js/albums.js                            Builds the Album of the Week page from albums.txt
+js/poems.js                             Builds the Poem of the Week page from poems.txt
 js/lists.js                             Builds a simple list from a text file (ul.text-list[data-file]) — To-Read / To-Watch
 js/search.js                            addSearch(list, sorts): search box + Sort dropdown above reviews, recipes, To-Read / To-Watch
 js/nametags.js                          Floating Minecraft-style name tags from each hotspot's data-label
@@ -82,7 +84,7 @@ Every page is one folder + `index.html` so URLs are clean (`/me/media-corner/to-
 
 ## Components
 
-- **`.box`** — the one content building block: square `--surface` panel with a 6px colored left edge. Color variants `.box.c2` / `.c3` / `.c4` set `--box-color` to `--accent-2/3/4`; plain `.box` uses `--accent-2` (Deep Lilac). Home timeline = plain, elsewhere links = c3, reviews = c4, projects = c3, essays = plain — just defaults to play with.
+- **`.box`** — the one content building block: square `--surface` panel with a **4px `--lavender` (#9d9dcc) stripe across the TOP** (Dec 2026: Kade disliked the old 6px colored LEFT edge — "the AI side color"; tried top stripe on Album of the Week first, then approved it site-wide). Every card is lavender. Pages still carry `c2`/`c3`/`c4` classes, but those rules are commented out in style.css; un-comment one to give a page its own stripe color via `--box-color`. The small Past Albums cards use the same 4px lavender top stripe.
 - **`.lead-word`** — an inline `<span>` at title size (the home page's "Welcome"), so a heading-sized first word shares a line with the sentence after it instead of being a separate `<h1>` block.
 - **`.meta`** — small muted line under a title (date, author, rating). **`.stars`** colors ★☆ ratings.
 - **Gallery** — Instagram-style: `.gallery` is `repeat(4, 1fr)` with a 4px gap (2px on phones); tiles are forced square with `aspect-ratio: 1/1` + `object-fit: cover` so differently shaped photos still make an even grid (never rely on an image's natural dimensions for a uniform grid). Each `<figure>` holds a link to the full image wrapping the thumbnail, plus a `<figcaption>` that's hidden on the grid. `gallery.js` intercepts clicks and shows the full image + caption in a single reused `<dialog class="lightbox">`; any click or Esc closes it. Without JS the link just opens the image file. **Tag filtering is on hold** (Kade felt there were too many categories) — it was `data-tags="..."` on each figure plus generated filter buttons; rebuild along those lines if it comes back.

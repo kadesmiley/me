@@ -1,0 +1,40 @@
+# ============================================================
+#  POEM OF THE WEEK — the Poem of the Week page reads this file.
+#
+#  TO ADD THIS WEEK'S POEM: copy the template below, paste it at
+#  the very BOTTOM of this file, remove the # at the start of each
+#  line, and fill it in. Put a line with just --- between poems.
+#  The bottom one is the current Poem of the Week; all the ones
+#  above it show under "Past Poems", newest first (click one to
+#  open it and read the whole poem).
+#  The week number counts itself: the first poem in this file is
+#  Week 1, the next is Week 2, and so on. Don't delete old entries
+#  or the numbers will shift.
+#
+#  Title:   the poem's name
+#  Poet:    who wrote it
+#  Week:    written however you like (e.g. Dec 7, 2026)
+#  Poem:    the poem itself, starting on the NEXT line. Type it
+#           exactly how it looks: every line break is kept, a blank
+#           line starts a new stanza, and spaces at the start of a
+#           line (indents) are kept too.
+#  Notes:   optional — goes AFTER the poem. Why you picked it,
+#           a favorite line, anything. A blank line starts a new
+#           paragraph. Leave the whole Notes: line out if you
+#           don't want any.
+#
+#  Lines starting with # are notes like this one — the site ignores
+#  them (so a line of the poem can't start with #).
+#
+#  ---- TEMPLATE (copy from here) ----
+#  ---
+#  Title:
+#  Poet:
+#  Week:
+#  Poem:
+#  first line of the poem
+#  second line of the poem
+#
+#  first line of the second stanza
+#  Notes:
+# ============================================================

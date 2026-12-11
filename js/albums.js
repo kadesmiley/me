@@ -7,7 +7,7 @@
 //
 // In the text file: albums are separated by a line with just ---,
 // lines starting with # are ignored, and each album is "Name: value"
-// lines (Album, Artist, Week of, Art). Everything after "Notes:"
+// lines (Album, Artist, Week — or "Week of" — and Art). Everything after "Notes:"
 // (including later lines) is the notes; a blank line starts a new
 // paragraph. The album at the BOTTOM of the file is this week's — it's
 // shown big at the top. The rest go under "Past Albums", newest first.
@@ -74,6 +74,7 @@
 			a.paragraphs = (noteLines || []).join("\n").trim().split(/\n\s*\n/)
 				.map(function (p) { return p.replace(/\s*\n\s*/g, " ").trim(); })
 				.filter(Boolean);
+			a.week = a.week || a["week of"] || ""; // "Week:" and "Week of:" both work
 			return a;
 		}
 
@@ -104,7 +105,7 @@
 
 			var label = document.createElement("p");
 			label.className = "meta album-label";
-			label.textContent = "Week " + a.number + (a["week of"] ? " · " + a["week of"] : "");
+			label.textContent = "Week " + a.number + (a.week ? " · " + a.week : "");
 			words.appendChild(label);
 
 			var h = document.createElement("h2");
@@ -144,7 +145,7 @@
 
 			var meta = document.createElement("p");
 			meta.className = "meta";
-			meta.textContent = [a.artist, a["week of"]].filter(Boolean).join(" · ");
+			meta.textContent = [a.artist, a.week].filter(Boolean).join(" · ");
 			card.appendChild(meta);
 			return card;
 		}
