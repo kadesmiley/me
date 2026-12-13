@@ -12,6 +12,10 @@
 
 	<!-- ☰ Menu button (full-screen pages only). js/menu.js opens/closes the sidebar. -->
 	<button class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+	<!-- Secret link: an invisible, mouse-sized spot in the very top-right
+	     corner → Poem of the Week. Nothing shows, not even on hover
+	     (.secret-link in style.css). -->
+	<a class="secret-link" href="media-corner/poem-of-the-week/" aria-label="Poem of the Week"></a>
 
 	<!-- ===== SIDEBAR (same on every page — only the ../ prefixes, which link is "active", and which group is "open" change) =====
 	     Each <details> is a dropdown group. Add "open" to the group the page is in so it starts opened.

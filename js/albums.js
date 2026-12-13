@@ -12,6 +12,9 @@
 // paragraph. The album at the BOTTOM of the file is this week's — it's
 // shown big at the top. The rest go under "Past Albums", newest first.
 // Art: is a file name inside the art/ folder next to albums.txt.
+// Clicking a past album opens it in a popup (a <dialog>) that shows it
+// the same way as this week's — cover, names and your notes. Click
+// outside it, press Esc, or press ✕ to close.
 (function () {
 	document.querySelectorAll(".album-list").forEach(function (list) {
 		fetch(list.getAttribute("data-file"), { cache: "no-store" }) // always the latest version
@@ -52,6 +55,16 @@
 
 					var grid = document.createElement("div");
 					grid.className = "album-history";
+
+					// one popup, reused for whichever past album was clicked
+					var popup = document.createElement("dialog");
+					popup.className = "album-popup";
+					popup.addEventListener("click", function (e) {
+						if (e.target === popup) popup.close(); // clicked the dark area outside
+					});
+					list.appendChild(popup);
+					list.albumPopup = popup;
+
 					albums.slice(1).forEach(function (a) { grid.appendChild(makeCard(a)); });
 					list.appendChild(grid);
 				}
@@ -95,7 +108,7 @@
 			return blank;
 		}
 
-		function makeFeatured(a) {
+		function makeFeatured(a, inPopup) {
 			var box = document.createElement("div");
 			box.className = "box c3 album-featured";
 			box.appendChild(cover(a));
@@ -124,9 +137,31 @@
 				p.textContent = text;
 				words.appendChild(p);
 			});
+			if (inPopup && !a.paragraphs.length) {
+				var none = document.createElement("p");
+				none.className = "muted";
+				none.textContent = "No notes for this one.";
+				words.appendChild(none);
+			}
 
 			box.appendChild(words);
 			return box;
+		}
+
+		// fill the popup with this album (same layout as this week's) and show it
+		function openPopup(a) {
+			var popup = list.albumPopup;
+			popup.innerHTML = "";
+			var box = makeFeatured(a, true);
+			var close = document.createElement("button");
+			close.type = "button";
+			close.className = "album-popup-close";
+			close.setAttribute("aria-label", "Close");
+			close.textContent = "✕";
+			close.addEventListener("click", function () { popup.close(); });
+			box.appendChild(close);
+			popup.appendChild(box);
+			popup.showModal();
 		}
 
 		function makeCard(a) {
@@ -147,6 +182,15 @@
 			meta.className = "meta";
 			meta.textContent = [a.artist, a.week].filter(Boolean).join(" · ");
 			card.appendChild(meta);
+
+			// click (or Enter/Space when tabbed to) opens the popup with the notes
+			card.tabIndex = 0;
+			card.setAttribute("role", "button");
+			card.setAttribute("aria-label", "Open " + a.album + (a.artist ? " by " + a.artist : ""));
+			card.addEventListener("click", function () { openPopup(a); });
+			card.addEventListener("keydown", function (e) {
+				if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPopup(a); }
+			});
 			return card;
 		}
 	});

@@ -783,6 +783,17 @@ main {
 	right: 1em;
 }
 
+/* the secret link on the home page: an invisible 24px square
+   in the very top-right corner. Nothing shows, even on hover. */
+.secret-link {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 11;
+	width: 24px;
+	height: 24px;
+}
+
 /* the see-through sidebar */
 .fullscreen .sidebar {
 	position: fixed;
@@ -967,6 +978,43 @@ main {
 .album-card .album-label { margin: 0.5em 0 0 0; font-size: 0.75em; }
 .album-card h3 { margin: 0.1em 0 0.15em 0; font-size: 1em; }
 .album-card .meta { margin: 0; }
+
+/* past albums are clickable — they open the popup below */
+.album-card { cursor: pointer; transition: transform 0.15s; }
+.album-card:hover,
+.album-card:focus-visible { transform: translateY(-3px); }
+
+/* the popup — a <dialog> that albums.js fills with the same big box
+   as this week's album, so the notes can still be read later */
+.album-popup {
+	width: min(90vw, 820px);
+	max-height: 90vh;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: var(--text);
+	overflow: auto;
+}
+
+.album-popup::backdrop { background: rgba(0, 0, 0, 0.8); }
+
+.album-popup .album-featured {
+	position: relative;   /* the ✕ sits in its top-right corner */
+	margin: 0;
+}
+
+.album-popup-close {
+	position: absolute;
+	top: 0.4em;
+	right: 0.5em;
+	background: none;
+	border: none;
+	color: var(--text-muted);
+	font-size: 1.2em;
+	cursor: pointer;
+}
+
+.album-popup-close:hover { color: var(--text); }
 
 /* ---------- POEM OF THE WEEK ----------
    media-corner/poem-of-the-week/ — js/poems.js builds all of this
